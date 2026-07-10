@@ -1,0 +1,47 @@
+version: "3.8"
+
+services:
+  web_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flask_web_container
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    depends_on:
+      db_service:
+        condition: service_healthy
+    networks:
+      - devops_network
+
+  db_service:
+    image: postgres:15-alpine
+    container_name: postgres_db_container
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - pg_data_volume:/var/lib/postgresql/data
+    networks:
+      - devops_network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  pg_data_volume:
+    driver: local
+
+networks:
+  devops_network:
+    driver: bridge
