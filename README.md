@@ -1,8 +1,8 @@
-# Flask App — AWS ECS Deployment
+# Flask App — AWS ECS Deployment - forked
 
 A minimal Flask web application built for learning containerization and deployment to **AWS ECS (Elastic Container Service)**.
 
-Part of the [TrainWithShubham](https://github.com/TrainWithShubham) — DevOps Zero To Hero course.
+Forked and Part of the [TrainWithShubham](https://github.com/TrainWithShubham) — DevOps Zero To Hero course.
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.1.1-green)
@@ -87,6 +87,12 @@ Benefits:
 |-----------|--------|---------------------------------|
 | `/`       | GET    | Landing page                    |
 | `/health` | GET    | Health check (returns `Server is up and running`) |
+
+## Flask ECS App Pipeline
+
+[![Docker Build & Push](https://github.com/varshaghanghas/flask-app-ecs/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/varshaghanghas/flask-app-ecs/actions/workflows/docker-build-push.yml)
+
+This repository contains the GitHub Actions workflow to build, tag, and securely push our custom Python Flask Docker image directly to Docker Hub.
 
 ## Deploy to AWS ECS
 
